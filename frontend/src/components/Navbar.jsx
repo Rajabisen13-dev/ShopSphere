@@ -1,4 +1,4 @@
-function Navbar() {
+function Navbar({ theme, toggleTheme }) {
   return (
     <nav className="navbar">
 
@@ -12,8 +12,17 @@ function Navbar() {
       </div>
 
       <div className="nav-actions">
+
+        <button className="theme-btn" onClick={toggleTheme}>
+          {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+        </button>
+
         <button>Login</button>
-        <button className="cart-btn">Cart (0)</button>
+
+        <button className="cart-btn">
+          Cart (0)
+        </button>
+
       </div>
 
     </nav>
