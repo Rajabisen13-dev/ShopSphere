@@ -468,4 +468,143 @@ body {
 .app.light .tagline {
   color: #7c3aed;
   background: rgba(124, 58, 237, 0.1);
+} 
+
+.navbar {
+  width: 100%;
+  min-height: 80px;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #a78bfa;
+  transform: translateY(-2px);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-actions button,
+.menu-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.search-btn,
+.theme-btn {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #a78bfa !important;
+}
+
+.login-btn {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #a78bfa !important;
+}
+
+.cart-btn {
+  background: #8b5cf6;
+  color: white;
+}
+
+.nav-actions button:hover {
+  transform: translateY(-3px);
+  opacity: 0.85;
+}
+
+.menu-btn {
+  display: none;
+  background: #8b5cf6;
+  color: white;
+  font-size: 20px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    background: #171725;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 550px) {
+  .navbar {
+    padding: 12px 4%;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .nav-actions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .search-btn {
+    display: none;
+  }
 }
