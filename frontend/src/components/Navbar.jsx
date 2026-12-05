@@ -13,13 +13,6 @@ const handleSearch = (e) => {
   setSearchOpen(false);
 };
 
-    if (searchText.trim() === "") {
-      alert("Please enter a product name");
-      return;
-    }
-
-    alert("You searched for: " + searchText);
-  };
 
   return (
     <nav className="navbar">
@@ -70,6 +63,7 @@ const handleSearch = (e) => {
       </button>
     </nav>
   );
+}
 
 
-export default Navbar;
+export default Navbar;    

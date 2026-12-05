@@ -63,6 +63,10 @@ function Home({ searchQuery }) {
             : "Explore our latest collection"}
         </p>
 
+        <p className="product-count">
+  {filteredProducts.length} products found
+</p>
+
         <div className="products-grid">
 
           {filteredProducts.length > 0 ? (
