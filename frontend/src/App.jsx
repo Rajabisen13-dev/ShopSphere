@@ -4,15 +4,23 @@ import Home from "./pages/Home";
 
 function App() {
   const [theme, setTheme] = useState("dark");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    setTheme((prevTheme) =>
+      prevTheme === "dark" ? "light" : "dark"
+    );
   };
 
   return (
     <div className={`app ${theme}`}>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <Home />
+      <Navbar
+        theme={theme}
+        toggleTheme={toggleTheme}
+        onSearch={setSearchQuery}
+      />
+
+      <Home searchQuery={searchQuery} />
     </div>
   );
 }
