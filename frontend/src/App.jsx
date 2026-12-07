@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 function App() {
   const [theme, setTheme] = useState("dark");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   const toggleTheme = () => {
     setTheme((prevTheme) =>
@@ -20,7 +21,11 @@ function App() {
         onSearch={setSearchQuery}
       />
 
-      <Home searchQuery={searchQuery} />
+      <Home
+        searchQuery={searchQuery}
+        selectedCategory={selectedCategory}
+        onCategorySelect={setSelectedCategory}
+      />
     </div>
   );
 }

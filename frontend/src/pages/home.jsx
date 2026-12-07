@@ -1,24 +1,29 @@
 import products from "../data/products";
+import categories from "../data/categories";
 import ProductCard from "../components/ProductCard";
+import CategoryCard from "../components/CategoryCard";
 
-function Home({ searchQuery }) {
+function Home({ searchQuery, selectedCategory, onCategorySelect }) {
 
+  // Search and Category Filtering
   const filteredProducts = products.filter((product) => {
-    return (
+    const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.category.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+      product.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesCategory =
+      !selectedCategory || product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
   });
 
   return (
     <>
       {/* Hero Section */}
       <section className="hero" id="home">
-        <div className="hero-content">
 
-          <span className="tagline">
-            NEW COLLECTION 2026
-          </span>
+        <div className="hero-content">
+          <span className="tagline">NEW COLLECTION 2026</span>
 
           <h1>
             Discover Your
@@ -31,15 +36,9 @@ function Home({ searchQuery }) {
           </p>
 
           <div className="hero-buttons">
-            <button className="shop-btn">
-              Shop Now →
-            </button>
-
-            <button className="explore-btn">
-              Explore Collection
-            </button>
+            <button className="shop-btn">Shop Now →</button>
+            <button className="explore-btn">Explore Collection</button>
           </div>
-
         </div>
 
         <div className="hero-image">
@@ -48,42 +47,81 @@ function Home({ searchQuery }) {
             alt="Shopping Collection"
           />
         </div>
+
+      </section>
+
+      {/* Categories Section */}
+      <section className="categories-section" id="categories">
+
+        <h2>Shop By Categories</h2>
+
+        <p>Explore products by your favourite categories</p>
+
+        <div className="categories-grid">
+          {categories.map((category) => (
+            <CategoryCard
+              key={category.id}
+              category={category}
+              onCategoryClick={onCategorySelect}
+            />
+          ))}
+        </div>
+
       </section>
 
       {/* Products Section */}
       <section className="products-section" id="products">
 
-        <h2>
-          {searchQuery ? "Search Results" : "Featured Products"}
-        </h2>
+        <div className="products-header">
 
-        <p>
-          {searchQuery
-            ? `Results for "${searchQuery}"`
-            : "Explore our latest collection"}
-        </p>
+          <div>
+            <span className="section-tag">OUR COLLECTION</span>
 
-        <p className="product-count">
-  {filteredProducts.length} products found
-</p>
+            <h2>
+              {selectedCategory
+                ? selectedCategory
+                : searchQuery
+                ? "Search Results"
+                : "Featured Products"}
+            </h2>
 
+            <p>
+              {searchQuery
+                ? `Results for "${searchQuery}"`
+                : "Discover our handpicked products."}
+            </p>
+          </div>
+
+          <span className="product-count">
+            {filteredProducts.length} Products
+          </span>
+
+        </div>
+
+        {/* Clear Category Filter */}
+        {selectedCategory && (
+          <button
+            className="clear-filter-btn"
+            onClick={() => onCategorySelect("")}
+          >
+            Clear Category Filter ✕
+          </button>
+        )}
+
+        {/* Products Grid */}
         <div className="products-grid">
 
           {filteredProducts.length > 0 ? (
-
             filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
               />
             ))
-
           ) : (
-
             <h3 className="no-results">
               No products found!
             </h3>
-
           )}
 
         </div>
