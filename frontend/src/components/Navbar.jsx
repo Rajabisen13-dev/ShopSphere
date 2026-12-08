@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-function Navbar({ theme, toggleTheme, onSearch }) {
+function Navbar({ theme, toggleTheme, onSearch, cartCount , onCartClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
@@ -40,7 +39,9 @@ const handleSearch = (e) => {
         </button>
 
         <button className="login-btn">Login</button>
-        <button className="cart-btn">🛒 Cart (0)</button>
+       <button className="cart-btn" onClick={onCartClick}>
+  🛒 Cart ({cartCount})
+</button>
       </div>
 
       {searchOpen && (

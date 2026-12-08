@@ -3,7 +3,12 @@ import categories from "../data/categories";
 import ProductCard from "../components/ProductCard";
 import CategoryCard from "../components/CategoryCard";
 
-function Home({ searchQuery, selectedCategory, onCategorySelect }) {
+function Home({
+  searchQuery,
+  selectedCategory,
+  onCategorySelect,
+  onAddToCart
+})  {
 
   // Search and Category Filtering
   const filteredProducts = products.filter((product) => {
@@ -114,9 +119,10 @@ function Home({ searchQuery, selectedCategory, onCategorySelect }) {
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <ProductCard
-                key={product.id}
-                product={product}
-              />
+  key={product.id}
+  product={product}
+  onAddToCart={onAddToCart}
+/>
             ))
           ) : (
             <h3 className="no-results">

@@ -1,21 +1,15 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
 
-      {/* Product Image */}
       <div className="product-image">
-        <img
-          src={product.image}
-          alt={product.name}
-        />
+        <img src={product.image} alt={product.name} />
 
-        {/* Discount Badge */}
         <span className="discount-badge">
           {product.discount}% OFF
         </span>
       </div>
 
-      {/* Product Details */}
       <div className="product-info">
 
         <span className="product-category">
@@ -24,12 +18,10 @@ function ProductCard({ product }) {
 
         <h3>{product.name}</h3>
 
-        {/* Rating */}
         <div className="product-rating">
           ⭐ {product.rating} / 5
         </div>
 
-        {/* Price */}
         <div className="product-price">
           <span className="new-price">
             ₹{product.price.toLocaleString("en-IN")}
@@ -40,7 +32,10 @@ function ProductCard({ product }) {
           </span>
         </div>
 
-        <button className="add-cart-btn">
+        <button
+          className="add-cart-btn"
+          onClick={() => onAddToCart(product)}
+        >
           Add to Cart +
         </button>
 
