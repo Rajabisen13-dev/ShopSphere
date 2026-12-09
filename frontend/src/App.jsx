@@ -75,10 +75,11 @@ const removeFromCart = (productId) => {
 />
 
     {activePage === "cart" ? (
- <Cart
+<Cart
   cartItems={cartItems}
   updateQuantity={updateQuantity}
   removeFromCart={removeFromCart}
+  onContinueShopping={() => setActivePage("home")}
 />
 ) : (
   <Home

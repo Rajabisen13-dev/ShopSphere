@@ -1,4 +1,9 @@
-function Cart({ cartItems, updateQuantity, removeFromCart }) {
+function Cart({
+  cartItems,
+  updateQuantity,
+  removeFromCart,
+  onContinueShopping
+}) {
 
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -11,7 +16,28 @@ function Cart({ cartItems, updateQuantity, removeFromCart }) {
       <h2>My Shopping Cart 🛒</h2>
 
       {cartItems.length === 0 ? (
-        <h3>Your Cart is Empty!</h3>
+
+        <div className="empty-cart">
+
+          <div className="empty-cart-icon">
+            🛒
+          </div>
+
+          <h3>Your Cart is Empty!</h3>
+
+          <p>
+            Looks like you haven't added anything to your cart yet.
+          </p>
+
+          <button
+            className="continue-shopping-btn"
+            onClick={onContinueShopping}
+          >
+            Continue Shopping →
+          </button>
+
+        </div>
+
       ) : (
 
         <>
@@ -30,28 +56,29 @@ function Cart({ cartItems, updateQuantity, removeFromCart }) {
                   <p>₹{item.price.toLocaleString("en-IN")}</p>
 
                   <div className="quantity-controls">
-  <button onClick={() => updateQuantity(item.id, -1)}>
-    -
-  </button>
 
-  <span>{item.quantity}</span>
+                    <button
+                      onClick={() => updateQuantity(item.id, -1)}
+                    >
+                      -
+                    </button>
 
-  <button onClick={() => updateQuantity(item.id, 1)}>
-    +
-  </button>
-</div>
+                    <span>{item.quantity}</span>
 
-<button
-  className="remove-btn"
-  onClick={() => removeFromCart(item.id)}
->
-  Remove
-</button>
+                    <button
+                      onClick={() => updateQuantity(item.id, 1)}
+                    >
+                      +
+                    </button>
 
-                  <p>
-                    Subtotal: ₹
-                    {(item.price * item.quantity).toLocaleString("en-IN")}
-                  </p>
+                  </div>
+
+                  <button
+                    className="remove-btn"
+                    onClick={() => removeFromCart(item.id)}
+                  >
+                    Remove
+                  </button>
 
                 </div>
 
@@ -61,11 +88,16 @@ function Cart({ cartItems, updateQuantity, removeFromCart }) {
 
           </div>
 
-          <div className="cart-total">
-            <h2>
-              Total: ₹{totalPrice.toLocaleString("en-IN")}
-            </h2>
-          </div>
+         <div className="cart-total">
+  <h2>Total: ₹{totalPrice.toLocaleString("en-IN")}</h2>
+
+  <button
+    className="checkout-btn"
+    onClick={() => alert("Checkout feature coming soon!")}
+  >
+    Proceed to Checkout →
+  </button>
+</div>
 
         </>
 
