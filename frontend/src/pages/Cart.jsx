@@ -2,7 +2,8 @@ function Cart({
   cartItems,
   updateQuantity,
   removeFromCart,
-  onContinueShopping
+  onContinueShopping,
+  onCheckout
 }) {
 
   const totalPrice = cartItems.reduce(
@@ -93,7 +94,7 @@ function Cart({
 
   <button
     className="checkout-btn"
-    onClick={() => alert("Checkout feature coming soon!")}
+  onClick={onCheckout}
   >
     Proceed to Checkout →
   </button>

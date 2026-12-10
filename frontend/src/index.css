@@ -1123,4 +1123,197 @@ button {
 .app.light .cart-item {
   background: #ffffff;
   border-color: #e5e5e5;
+} 
+/* CHECKOUT PAGE */
+
+.checkout-section {
+  padding: 50px 8%;
+}
+
+.checkout-section > h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.checkout-section > p {
+  color: #999;
+  margin-bottom: 35px;
+}
+
+.checkout-container {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+}
+
+.checkout-form,
+.order-summary {
+  background: #171717;
+  padding: 30px;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.checkout-form h2,
+.order-summary h2 {
+  margin-bottom: 25px;
+}
+
+.checkout-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 14px;
+  background: #0f0f0f;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: #a78bfa;
+}
+
+.checkout-form button {
+  padding: 14px;
+  background: #a78bfa;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #333;
+}
+
+.order-summary h3 {
+  margin-top: 25px;
+  color: #a78bfa;
+  font-size: 22px;
+}
+
+@media (max-width: 768px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-section {
+    padding: 30px 5%;
+  }
+}  
+/* CHECKOUT LIGHT THEME FIX */
+
+.app.light .checkout-form,
+.app.light .order-summary {
+  background: #ffffff !important;
+  color: #171717 !important;
+  border: 1px solid #e5e5e5;
+}
+
+.app.light .checkout-form input,
+.app.light .checkout-form textarea {
+  background: #f5f5f5 !important;
+  color: #171717 !important;
+  border: 1px solid #ddd;
+}
+
+.app.light .checkout-form input::placeholder,
+.app.light .checkout-form textarea::placeholder {
+  color: #777;
+}
+
+.app.light .checkout-form h2,
+.app.light .order-summary h2 {
+  color: #171717;
+}
+
+.app.light .summary-item {
+  color: #171717;
+  border-color: #e5e5e5;
+}  
+
+/* ORDER SUCCESS PAGE */
+
+.success-section {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.success-card {
+  text-align: center;
+  max-width: 550px;
+  padding: 50px 35px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 16px;
+}
+
+.success-icon {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+.success-card h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: #a78bfa;
+}
+
+.success-card p {
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.success-card button {
+  background: #a78bfa;
+  color: #111;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.success-card button:hover {
+  background: #8b5cf6;
+  color: white;
+  transform: translateY(-2px);
+}  
+
+/* SUCCESS PAGE LIGHT THEME */
+
+.app.light .success-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #171717;
+}
+
+.app.light .success-card h1 {
+  color: #8b5cf6;
+}
+
+.app.light .success-card p {
+  color: #666;
 }

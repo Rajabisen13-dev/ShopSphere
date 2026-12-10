@@ -2,6 +2,8 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Success from "./pages/Success";
 function App() {
   const [theme, setTheme] = useState("dark");
   const [searchQuery, setSearchQuery] = useState("");
@@ -54,7 +56,11 @@ const removeFromCart = (productId) => {
     previousItems.filter((item) => item.id !== productId)
   );
 };
-
+ 
+const handlePlaceOrder = () => {
+  setCartItems([]);
+  setActivePage("success");
+};
 
 
   // Calculate Total Cart Quantity
@@ -74,13 +80,25 @@ const removeFromCart = (productId) => {
   onCartClick={() => setActivePage("cart")}
 />
 
-    {activePage === "cart" ? (
-<Cart
+{activePage === "success" ? (
+  <Success
+    onContinueShopping={() => setActivePage("home")}
+  />
+) : activePage === "checkout" ? (
+
+  
+<Checkout
   cartItems={cartItems}
-  updateQuantity={updateQuantity}
-  removeFromCart={removeFromCart}
-  onContinueShopping={() => setActivePage("home")}
+  onPlaceOrder={handlePlaceOrder}
 />
+) : activePage === "cart" ? (
+  <Cart
+    cartItems={cartItems}
+    updateQuantity={updateQuantity}
+    removeFromCart={removeFromCart}
+    onContinueShopping={() => setActivePage("home")}
+    onCheckout={() => setActivePage("checkout")}
+  />
 ) : (
   <Home
     searchQuery={searchQuery}
