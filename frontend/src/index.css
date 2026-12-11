@@ -1316,4 +1316,36 @@ button {
 
 .app.light .success-card p {
   color: #666;
+} 
+
+
+/* MY ORDERS BUTTON */
+
+.orders-btn {
+  background: transparent;
+  color: #a78bfa;
+  border: 1px solid #a78bfa;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.orders-btn:hover {
+  background: #a78bfa;
+  color: #111;
+}
+
+/* LIGHT THEME */
+
+.app.light .orders-btn {
+  color: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+.app.light .orders-btn:hover {
+  background: #8b5cf6;
+  color: white;
 }
