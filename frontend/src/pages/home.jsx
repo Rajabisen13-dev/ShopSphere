@@ -7,8 +7,9 @@ function Home({
   searchQuery,
   selectedCategory,
   onCategorySelect,
-  onAddToCart
-})  {
+  onAddToCart,
+  onViewDetails
+}) {
 
   // Search and Category Filtering
   const filteredProducts = products.filter((product) => {
@@ -119,10 +120,11 @@ function Home({
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <ProductCard
-  key={product.id}
-  product={product}
-  onAddToCart={onAddToCart}
-/>
+                key={product.id}
+                product={product}
+                onAddToCart={onAddToCart}
+                onViewDetails={onViewDetails}
+              />
             ))
           ) : (
             <h3 className="no-results">

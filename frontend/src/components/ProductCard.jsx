@@ -1,4 +1,4 @@
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product, onAddToCart, onViewDetails }) {
   return (
     <div className="product-card">
 
@@ -31,6 +31,13 @@ function ProductCard({ product, onAddToCart }) {
             ₹{product.oldPrice.toLocaleString("en-IN")}
           </span>
         </div>
+
+        <button
+          className="view-details-btn"
+          onClick={() => onViewDetails(product)}
+        >
+          View Details
+        </button>
 
         <button
           className="add-cart-btn"

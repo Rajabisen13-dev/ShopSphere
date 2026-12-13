@@ -6,6 +6,7 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
 import Orders from "./pages/Orders";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
   const [theme, setTheme] = useState("dark");
@@ -15,6 +16,8 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("");
 
   const [cartItems, setCartItems] = useState([]);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const [orders, setOrders] = useState(() => {
     return JSON.parse(
@@ -50,6 +53,12 @@ function App() {
     });
   };
 
+  // View Product Details
+  const handleViewDetails = (product) => {
+    setSelectedProduct(product);
+    setActivePage("productDetails");
+  };
+
   // Increase / Decrease Product Quantity
   const updateQuantity = (productId, change) => {
     setCartItems((previousItems) =>
@@ -79,11 +88,8 @@ function App() {
 
     const newOrder = {
       id: "ORD-" + Date.now(),
-
       date: new Date().toLocaleDateString("en-IN"),
-
       items: [...cartItems],
-
       total: cartItems.reduce(
         (total, item) => total + item.price * item.quantity,
         0
@@ -122,7 +128,15 @@ function App() {
         onOrdersClick={() => setActivePage("orders")}
       />
 
-      {activePage === "orders" ? (
+      {activePage === "productDetails" ? (
+
+        <ProductDetails
+          product={selectedProduct}
+          onAddToCart={handleAddToCart}
+          onContinueShopping={() => setActivePage("home")}
+        />
+
+      ) : activePage === "orders" ? (
 
         <Orders orders={orders} />
 
@@ -156,6 +170,7 @@ function App() {
           selectedCategory={selectedCategory}
           onCategorySelect={setSelectedCategory}
           onAddToCart={handleAddToCart}
+          onViewDetails={handleViewDetails}
         />
 
       )}
