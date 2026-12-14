@@ -8,21 +8,39 @@ import Success from "./pages/Success";
 import Orders from "./pages/Orders";
 import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import ForgotPassword from "./pages/ForgotPassword";
+import Profile from "./pages/Profile";
 
 function App() {
   const [theme, setTheme] = useState("dark");
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  const [activePage, setActivePage] = useState("home");
+
+  // Orders State
   const [orders, setOrders] = useState(() => {
     return JSON.parse(
       localStorage.getItem("shopSphereOrders")
     ) || [];
   });
 
-  const [activePage, setActivePage] = useState("home");
+  // User Profile State
+  const [userProfile, setUserProfile] = useState(() => {
+    return JSON.parse(
+      localStorage.getItem("shopSphereProfile")
+    ) || {
+      name: "ShopSphere User",
+      email: "user@example.com",
+      phone: "",
+      address: "",
+      image: "",
+    };
+  });
 
   // Theme Toggle
   const toggleTheme = () => {
@@ -56,7 +74,7 @@ function App() {
     setActivePage("productDetails");
   };
 
-  // Increase / Decrease Product Quantity
+  // Update Quantity
   const updateQuantity = (productId, change) => {
     setCartItems((previousItems) =>
       previousItems
@@ -69,7 +87,7 @@ function App() {
     );
   };
 
-  // Remove Product from Cart
+  // Remove Product
   const removeFromCart = (productId) => {
     setCartItems((previousItems) =>
       previousItems.filter((item) => item.id !== productId)
@@ -106,7 +124,32 @@ function App() {
     setActivePage("success");
   };
 
-  // Calculate Total Cart Quantity
+  // Login
+  const handleLogin = () => {
+    alert("Login successful! 🎉");
+    setActivePage("home");
+  };
+
+  // Signup
+  const handleSignup = (formData) => {
+    console.log("Signup Details:", formData);
+
+    alert("Account created successfully! 🎉");
+
+    setActivePage("login");
+  };
+
+  // Save Profile
+  const handleSaveProfile = (updatedProfile) => {
+    setUserProfile(updatedProfile);
+
+    localStorage.setItem(
+      "shopSphereProfile",
+      JSON.stringify(updatedProfile)
+    );
+  };
+
+  // Cart Count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -123,17 +166,35 @@ function App() {
         onCartClick={() => setActivePage("cart")}
         onOrdersClick={() => setActivePage("orders")}
         onLoginClick={() => setActivePage("login")}
+        onProfileClick={() => setActivePage("profile")}
       />
 
-      {activePage === "login" ? (
+      {activePage === "profile" ? (
+
+        <Profile
+          profile={userProfile}
+          onSave={handleSaveProfile}
+        />
+
+      ) : activePage === "signup" ? (
+
+        <Signup
+          onSignup={handleSignup}
+          onLoginClick={() => setActivePage("login")}
+        />
+
+      ) : activePage === "forgotPassword" ? (
+
+        <ForgotPassword
+          onBackToLogin={() => setActivePage("login")}
+        />
+
+      ) : activePage === "login" ? (
 
         <Login
-          onLogin={() => {
-            alert("Real authentication will be added later!");
-          }}
-          onCreateAccount={() => {
-            alert("Signup page coming soon!");
-          }}
+          onLogin={handleLogin}
+          onCreateAccount={() => setActivePage("signup")}
+          onForgotPassword={() => setActivePage("forgotPassword")}
         />
 
       ) : activePage === "productDetails" ? (

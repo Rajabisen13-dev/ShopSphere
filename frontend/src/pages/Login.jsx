@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login({ onLogin, onCreateAccount }) {
+function Login({ onLogin, onCreateAccount, onForgotPassword }) {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
@@ -54,10 +54,13 @@ function Login({ onLogin, onCreateAccount }) {
               <input type="checkbox" />
               Remember Me
             </label>
-
-            <button type="button" className="forgot-password-btn">
-              Forgot Password?
-            </button>
+<button
+  type="button"
+  className="forgot-password-btn"
+  onClick={onForgotPassword}
+>
+  Forgot Password?
+</button>
           </div>
 
           <button type="submit" className="login-submit-btn">
