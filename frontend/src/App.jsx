@@ -7,16 +7,13 @@ import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
 import Orders from "./pages/Orders";
 import ProductDetails from "./pages/ProductDetails";
+import Login from "./pages/Login";
 
 function App() {
   const [theme, setTheme] = useState("dark");
-
   const [searchQuery, setSearchQuery] = useState("");
-
   const [selectedCategory, setSelectedCategory] = useState("");
-
   const [cartItems, setCartItems] = useState([]);
-
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   const [orders, setOrders] = useState(() => {
@@ -106,7 +103,6 @@ function App() {
     );
 
     setCartItems([]);
-
     setActivePage("success");
   };
 
@@ -126,9 +122,21 @@ function App() {
         cartCount={cartCount}
         onCartClick={() => setActivePage("cart")}
         onOrdersClick={() => setActivePage("orders")}
+        onLoginClick={() => setActivePage("login")}
       />
 
-      {activePage === "productDetails" ? (
+      {activePage === "login" ? (
+
+        <Login
+          onLogin={() => {
+            alert("Real authentication will be added later!");
+          }}
+          onCreateAccount={() => {
+            alert("Signup page coming soon!");
+          }}
+        />
+
+      ) : activePage === "productDetails" ? (
 
         <ProductDetails
           product={selectedProduct}

@@ -1,20 +1,28 @@
 import { useState } from "react";
-function Navbar({ theme, toggleTheme, onSearch, cartCount , onCartClick ,   onOrdersClick }) {
+
+function Navbar({
+  theme,
+  toggleTheme,
+  onSearch,
+  cartCount,
+  onCartClick,
+  onOrdersClick,
+  onLoginClick
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
 
+  const handleSearch = (e) => {
+    e.preventDefault();
 
-const handleSearch = (e) => {
-  e.preventDefault();
-
-  onSearch(searchText.trim());
-  setSearchOpen(false);
-};
-
+    onSearch(searchText.trim());
+    setSearchOpen(false);
+  };
 
   return (
     <nav className="navbar">
+
       <h2 className="logo">
         Shop<span>Sphere.</span>
       </h2>
@@ -27,6 +35,7 @@ const handleSearch = (e) => {
       </div>
 
       <div className="nav-actions">
+
         <button
           className="search-btn"
           onClick={() => setSearchOpen(!searchOpen)}
@@ -38,13 +47,21 @@ const handleSearch = (e) => {
           {theme === "dark" ? "☀️" : "🌙"}
         </button>
 
-        <button className="login-btn">Login</button>
-       <button className="cart-btn" onClick={onCartClick}>
-  🛒 Cart ({cartCount})
-</button> 
-<button className="orders-btn" onClick={onOrdersClick}>
-  📦 My Orders
-</button>
+        <button
+          className="login-btn"
+          onClick={onLoginClick}
+        >
+          Login
+        </button>
+
+        <button className="cart-btn" onClick={onCartClick}>
+          🛒 Cart ({cartCount})
+        </button>
+
+        <button className="orders-btn" onClick={onOrdersClick}>
+          📦 My Orders
+        </button>
+
       </div>
 
       {searchOpen && (
@@ -55,6 +72,7 @@ const handleSearch = (e) => {
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
           />
+
           <button type="submit">Search</button>
         </form>
       )}
@@ -65,9 +83,9 @@ const handleSearch = (e) => {
       >
         ☰
       </button>
+
     </nav>
   );
 }
 
-
-export default Navbar;    
+export default Navbar;

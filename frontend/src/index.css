@@ -1514,4 +1514,186 @@ button {
   .current-price {
     font-size: 25px;
   }
+} 
+
+
+
+/* LOGIN PAGE */
+
+.login-section {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  border-radius: 16px;
+  background: var(--card-bg, #171717);
+  border: 1px solid var(--border-color, #333);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.login-header p {
+  color: #999;
+  font-size: 14px;
+}
+
+.login-form .form-group {
+  margin-bottom: 20px;
+}
+
+.login-form .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"],
+.login-form input[type="text"] {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.login-form input:focus {
+  border-color: #a78bfa;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 65px !important;
+}
+
+.show-password-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #a78bfa;
+  cursor: pointer;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.login-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgot-password-btn {
+  border: none;
+  background: transparent;
+  color: #a78bfa;
+  cursor: pointer;
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #a78bfa;
+  color: #111;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-submit-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.login-footer button {
+  border: none;
+  background: transparent;
+  color: #a78bfa;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 25px 18px;
+  }
+
+  .login-header h1 {
+    font-size: 24px;
+  }
+
+  .login-options {
+    font-size: 12px;
+  } 
+} 
+
+
+
+/* LOGIN LIGHT THEME FIX */
+
+.app.light .login-container {
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #dddddd;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.app.light .login-header p {
+  color: #666666;
+}
+
+.app.light .login-form input[type="email"],
+.app.light .login-form input[type="password"],
+.app.light .login-form input[type="text"] {
+  background: #f8f8f8;
+  color: #222222;
+  border: 1px solid #cccccc;
+}
+
+.app.light .login-form input::placeholder {
+  color: #888888;
+}
+
+.app.light .login-form .form-group label {
+  color: #222222;
 }
