@@ -2403,4 +2403,74 @@ button {
   .profile-actions button {
     width: 100%;
   }
+}   
+
+.profile-progress {
+  max-width: 750px;
+  margin: 0 auto 25px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--card-bg, #191820);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.progress-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.progress-info p,
+.progress-footer {
+  font-size: 12px;
+  color: #999;
+}
+
+.progress-info > span {
+  color: #a78bfa;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #34303f;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #c4b5fd);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.progress-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.light .profile-progress {
+  background: #fff;
+  border-color: #e5ddf7;
+}
+
+.light .progress-track {
+  background: #eee8f8;
+}
+
+@media (max-width: 480px) {
+  .progress-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
 }
