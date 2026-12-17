@@ -8,7 +8,9 @@ function Home({
   selectedCategory,
   onCategorySelect,
   onAddToCart,
-  onViewDetails
+  onViewDetails,
+  onAddToWishlist,
+  wishlistItems
 }) {
 
   // Search and Category Filtering
@@ -27,7 +29,6 @@ function Home({
     <>
       {/* Hero Section */}
       <section className="hero" id="home">
-
         <div className="hero-content">
           <span className="tagline">NEW COLLECTION 2026</span>
 
@@ -43,7 +44,9 @@ function Home({
 
           <div className="hero-buttons">
             <button className="shop-btn">Shop Now →</button>
-            <button className="explore-btn">Explore Collection</button>
+            <button className="explore-btn">
+              Explore Collection
+            </button>
           </div>
         </div>
 
@@ -53,14 +56,11 @@ function Home({
             alt="Shopping Collection"
           />
         </div>
-
       </section>
 
       {/* Categories Section */}
       <section className="categories-section" id="categories">
-
         <h2>Shop By Categories</h2>
-
         <p>Explore products by your favourite categories</p>
 
         <div className="categories-grid">
@@ -72,14 +72,11 @@ function Home({
             />
           ))}
         </div>
-
       </section>
 
       {/* Products Section */}
       <section className="products-section" id="products">
-
         <div className="products-header">
-
           <div>
             <span className="section-tag">OUR COLLECTION</span>
 
@@ -101,7 +98,6 @@ function Home({
           <span className="product-count">
             {filteredProducts.length} Products
           </span>
-
         </div>
 
         {/* Clear Category Filter */}
@@ -116,7 +112,6 @@ function Home({
 
         {/* Products Grid */}
         <div className="products-grid">
-
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <ProductCard
@@ -124,6 +119,10 @@ function Home({
                 product={product}
                 onAddToCart={onAddToCart}
                 onViewDetails={onViewDetails}
+                onAddToWishlist={onAddToWishlist}
+                isWishlisted={wishlistItems.some(
+                  (item) => item.id === product.id
+                )}
               />
             ))
           ) : (
@@ -131,9 +130,7 @@ function Home({
               No products found!
             </h3>
           )}
-
         </div>
-
       </section>
     </>
   );

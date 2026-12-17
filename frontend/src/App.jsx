@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import Navbar from "./components/Navbar";
@@ -11,6 +12,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
   const [theme, setTheme] = useState("dark");
@@ -24,22 +26,47 @@ function App() {
 
   // Orders State
   const [orders, setOrders] = useState(() => {
-    return JSON.parse(
-      localStorage.getItem("shopSphereOrders")
-    ) || [];
+    try {
+      return JSON.parse(
+        localStorage.getItem("shopSphereOrders")
+      ) || [];
+    } catch {
+      return [];
+    }
   });
 
   // User Profile State
   const [userProfile, setUserProfile] = useState(() => {
-    return JSON.parse(
-      localStorage.getItem("shopSphereProfile")
-    ) || {
-      name: "ShopSphere User",
-      email: "user@example.com",
-      phone: "",
-      address: "",
-      image: "",
-    };
+    try {
+      return JSON.parse(
+        localStorage.getItem("shopSphereProfile")
+      ) || {
+        name: "ShopSphere User",
+        email: "user@example.com",
+        phone: "",
+        address: "",
+        image: "",
+      };
+    } catch {
+      return {
+        name: "ShopSphere User",
+        email: "user@example.com",
+        phone: "",
+        address: "",
+        image: "",
+      };
+    }
+  });
+
+  // Wishlist State
+  const [wishlistItems, setWishlistItems] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("shopSphereWishlist")
+      ) || [];
+    } catch {
+      return [];
+    }
   });
 
   // Theme Toggle
@@ -87,11 +114,55 @@ function App() {
     );
   };
 
-  // Remove Product
+  // Remove Product from Cart
   const removeFromCart = (productId) => {
     setCartItems((previousItems) =>
       previousItems.filter((item) => item.id !== productId)
     );
+  };
+
+  // Add Product to Wishlist
+  const handleAddToWishlist = (product) => {
+    const alreadyExists = wishlistItems.some(
+      (item) => item.id === product.id
+    );
+
+    if (alreadyExists) {
+      alert("Product already in Wishlist! ❤️");
+      return;
+    }
+
+    const updatedWishlist = [...wishlistItems, product];
+
+    setWishlistItems(updatedWishlist);
+
+    localStorage.setItem(
+      "shopSphereWishlist",
+      JSON.stringify(updatedWishlist)
+    );
+
+    alert("Added to Wishlist! ❤️");
+  };
+
+  // Remove Product from Wishlist
+  const handleRemoveFromWishlist = (productId) => {
+    const updatedWishlist = wishlistItems.filter(
+      (item) => item.id !== productId
+    );
+
+    setWishlistItems(updatedWishlist);
+
+    localStorage.setItem(
+      "shopSphereWishlist",
+      JSON.stringify(updatedWishlist)
+    );
+  };
+
+  // Add Wishlist Product to Cart
+  const handleWishlistAddToCart = (product) => {
+    handleAddToCart(product);
+
+    setActivePage("cart");
   };
 
   // Place Order
@@ -155,9 +226,13 @@ function App() {
     0
   );
 
+  // Wishlist Count
+  const wishlistCount = wishlistItems.length;
+
   return (
     <div className={`app ${theme}`}>
 
+      {/* Navbar */}
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -167,9 +242,20 @@ function App() {
         onOrdersClick={() => setActivePage("orders")}
         onLoginClick={() => setActivePage("login")}
         onProfileClick={() => setActivePage("profile")}
+        onWishlistClick={() => setActivePage("wishlist")}
+        wishlistCount={wishlistCount}
       />
 
-      {activePage === "profile" ? (
+      {/* Wishlist Page */}
+      {activePage === "wishlist" ? (
+
+        <Wishlist
+          wishlistItems={wishlistItems}
+          onRemove={handleRemoveFromWishlist}
+          onAddToCart={handleWishlistAddToCart}
+        />
+
+      ) : activePage === "profile" ? (
 
         <Profile
           profile={userProfile}
@@ -234,13 +320,15 @@ function App() {
 
       ) : (
 
-        <Home
-          searchQuery={searchQuery}
-          selectedCategory={selectedCategory}
-          onCategorySelect={setSelectedCategory}
-          onAddToCart={handleAddToCart}
-          onViewDetails={handleViewDetails}
-        />
+       <Home
+  searchQuery={searchQuery}
+  selectedCategory={selectedCategory}
+  onCategorySelect={setSelectedCategory}
+  onAddToCart={handleAddToCart}
+  onViewDetails={handleViewDetails}
+  onAddToWishlist={handleAddToWishlist}
+  wishlistItems={wishlistItems}
+/>
 
       )}
 

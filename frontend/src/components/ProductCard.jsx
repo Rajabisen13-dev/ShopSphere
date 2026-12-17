@@ -1,15 +1,36 @@
-function ProductCard({ product, onAddToCart, onViewDetails }) {
+function ProductCard({
+  product,
+  onAddToCart,
+  onViewDetails,
+  onAddToWishlist,
+  isWishlisted
+}) {
   return (
     <div className="product-card">
 
+      {/* Product Image */}
       <div className="product-image">
+
         <img src={product.image} alt={product.name} />
 
+        {/* Discount Badge */}
         <span className="discount-badge">
           {product.discount}% OFF
         </span>
+
+        {/* Wishlist Heart Button */}
+        <button
+          className={`wishlist-heart-btn ${isWishlisted ? "active" : ""}`}
+          onClick={() => onAddToWishlist(product)}
+          title={isWishlisted ? "Already in Wishlist" : "Add to Wishlist"}
+          aria-label="Add to Wishlist"
+        >
+          {isWishlisted ? "❤️" : "🤍"}
+        </button>
+
       </div>
 
+      {/* Product Information */}
       <div className="product-info">
 
         <span className="product-category">
@@ -18,11 +39,14 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
 
         <h3>{product.name}</h3>
 
+        {/* Rating */}
         <div className="product-rating">
           ⭐ {product.rating} / 5
         </div>
 
+        {/* Price */}
         <div className="product-price">
+
           <span className="new-price">
             ₹{product.price.toLocaleString("en-IN")}
           </span>
@@ -30,8 +54,10 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
           <span className="old-price">
             ₹{product.oldPrice.toLocaleString("en-IN")}
           </span>
+
         </div>
 
+        {/* View Details */}
         <button
           className="view-details-btn"
           onClick={() => onViewDetails(product)}
@@ -39,6 +65,7 @@ function ProductCard({ product, onAddToCart, onViewDetails }) {
           View Details
         </button>
 
+        {/* Add to Cart */}
         <button
           className="add-cart-btn"
           onClick={() => onAddToCart(product)}

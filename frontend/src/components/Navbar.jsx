@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function Navbar({
@@ -6,6 +5,8 @@ function Navbar({
   toggleTheme,
   onSearch,
   cartCount,
+  wishlistCount,
+  onWishlistClick,
   onCartClick,
   onOrdersClick,
   onLoginClick,
@@ -17,10 +18,8 @@ function Navbar({
 
   const handleSearch = (e) => {
     e.preventDefault();
-
     onSearch(searchText.trim());
     setSearchOpen(false);
-    setMenuOpen(false);
   };
 
   return (
@@ -33,45 +32,29 @@ function Navbar({
 
       {/* Navigation Links */}
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <a href="#home" onClick={() => setMenuOpen(false)}>
-          Home
-        </a>
-
-        <a href="#products" onClick={() => setMenuOpen(false)}>
-          Products
-        </a>
-
-        <a href="#categories" onClick={() => setMenuOpen(false)}>
-          Categories
-        </a>
-
-        <a href="#about" onClick={() => setMenuOpen(false)}>
-          About
-        </a>
+        <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+        <a href="#products" onClick={() => setMenuOpen(false)}>Products</a>
+        <a href="#categories" onClick={() => setMenuOpen(false)}>Categories</a>
+        <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
       </div>
 
       {/* Navigation Actions */}
       <div className="nav-actions">
 
-        {/* Search */}
         <button
           className="search-btn"
           onClick={() => setSearchOpen(!searchOpen)}
-          title="Search Products"
         >
           🔍
         </button>
 
-        {/* Theme Toggle */}
         <button
           className="theme-btn"
           onClick={toggleTheme}
-          title="Change Theme"
         >
           {theme === "dark" ? "☀️" : "🌙"}
         </button>
 
-        {/* Login */}
         <button
           className="login-btn"
           onClick={onLoginClick}
@@ -79,7 +62,6 @@ function Navbar({
           Login
         </button>
 
-        {/* My Profile */}
         <button
           className="login-btn"
           onClick={onProfileClick}
@@ -87,7 +69,15 @@ function Navbar({
           👤 My Profile
         </button>
 
-        {/* Cart */}
+        {/* Wishlist Button */}
+        <button
+          className="wishlist-nav-btn"
+          onClick={onWishlistClick}
+        >
+          ❤️ Wishlist ({wishlistCount})
+        </button>
+
+        {/* Cart Button */}
         <button
           className="cart-btn"
           onClick={onCartClick}
@@ -95,7 +85,7 @@ function Navbar({
           🛒 Cart ({cartCount})
         </button>
 
-        {/* Orders */}
+        {/* Orders Button */}
         <button
           className="orders-btn"
           onClick={onOrdersClick}
@@ -107,10 +97,7 @@ function Navbar({
 
       {/* Search Form */}
       {searchOpen && (
-        <form
-          className="search-form"
-          onSubmit={handleSearch}
-        >
+        <form className="search-form" onSubmit={handleSearch}>
           <input
             type="text"
             placeholder="Search products..."
