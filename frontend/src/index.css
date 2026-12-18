@@ -2783,3 +2783,189 @@ button {
     grid-template-columns: minmax(0, 280px);
   }
 }
+
+
+/* DAY 18 - PRODUCT REVIEWS */
+
+.reviews-section {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 30px 20px;
+}
+
+.reviews-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.reviews-heading > span,
+.reviews-heading span {
+  color: #a78bfa;
+}
+
+.reviews-heading h2 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.review-form,
+.review-card,
+.no-reviews {
+  background: var(--card-bg, #171717);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #777;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.review-star-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.review-star-select button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #777;
+  cursor: pointer;
+}
+
+.review-star-select button.selected {
+  color: #fbbf24;
+}
+
+.submit-review-btn {
+  padding: 13px 25px;
+  background: #a78bfa;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.review-card-stars {
+  color: #fbbf24;
+  font-size: 20px;
+}
+
+.review-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.review-card p {
+  line-height: 1.7;
+}
+
+.no-reviews {
+  text-align: center;
+}
+
+.no-reviews span {
+  font-size: 35px;
+}
+
+@media (max-width: 600px) {
+  .reviews-section {
+    padding: 20px 12px;
+  }
+
+  .reviews-heading h2 {
+    font-size: 25px;
+  }
+
+  .review-form,
+  .review-card {
+    padding: 18px;
+  }
+
+  .review-card-top {
+    flex-direction: column;
+  }
+}  
+
+/* DAY 18 - REVIEW DARK/LIGHT THEME FIX */
+
+/* Dark Theme */
+.app.dark .reviews-section {
+  color: #f5f5f5;
+}
+
+.app.dark .review-form,
+.app.dark .review-card,
+.app.dark .no-reviews {
+  background: #171717;
+  color: #f5f5f5;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.app.dark .review-form input,
+.app.dark .review-form textarea {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+/* Light Theme */
+.app.light .reviews-section {
+  color: #222;
+}
+
+.app.light .review-form,
+.app.light .review-card,
+.app.light .no-reviews {
+  background: #ffffff;
+  color: #222;
+  border: 1px solid #e5e0f5;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.app.light .review-form input,
+.app.light .review-form textarea {
+  background: #f8f7fc;
+  color: #222;
+  border: 1px solid #ddd6ee;
+}
+
+.app.light .review-form input::placeholder,
+.app.light .review-form textarea::placeholder {
+  color: #888;
+}
+
+/* Common */
+.review-form input:focus,
+.review-form textarea:focus {
+  outline: 2px solid #a78bfa;
+  border-color: #a78bfa;
+}
+
+.review-star-select button.selected {
+  color: #fbbf24;
+}
+
+.review-card-stars {
+  color: #fbbf24;
+}

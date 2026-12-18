@@ -21,26 +21,21 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
-
   const [activePage, setActivePage] = useState("home");
 
-  // Orders State
+  // Orders
   const [orders, setOrders] = useState(() => {
     try {
-      return JSON.parse(
-        localStorage.getItem("shopSphereOrders")
-      ) || [];
+      return JSON.parse(localStorage.getItem("shopSphereOrders")) || [];
     } catch {
       return [];
     }
   });
 
-  // User Profile State
+  // Profile
   const [userProfile, setUserProfile] = useState(() => {
     try {
-      return JSON.parse(
-        localStorage.getItem("shopSphereProfile")
-      ) || {
+      return JSON.parse(localStorage.getItem("shopSphereProfile")) || {
         name: "ShopSphere User",
         email: "user@example.com",
         phone: "",
@@ -58,32 +53,37 @@ function App() {
     }
   });
 
-  // Wishlist State
+  // Wishlist
   const [wishlistItems, setWishlistItems] = useState(() => {
     try {
-      return JSON.parse(
-        localStorage.getItem("shopSphereWishlist")
-      ) || [];
+      return JSON.parse(localStorage.getItem("shopSphereWishlist")) || [];
     } catch {
       return [];
     }
   });
 
-  // Theme Toggle
+  // Product Reviews
+  const [reviews, setReviews] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("shopSphereReviews")) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Theme
   const toggleTheme = () => {
-    setTheme((prevTheme) =>
-      prevTheme === "dark" ? "light" : "dark"
-    );
+    setTheme((prev) => prev === "dark" ? "light" : "dark");
   };
 
-  // Add Product to Cart
+  // Cart
   const handleAddToCart = (product) => {
     setCartItems((previousItems) => {
-      const existingProduct = previousItems.find(
+      const existing = previousItems.find(
         (item) => item.id === product.id
       );
 
-      if (existingProduct) {
+      if (existing) {
         return previousItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
@@ -95,13 +95,6 @@ function App() {
     });
   };
 
-  // View Product Details
-  const handleViewDetails = (product) => {
-    setSelectedProduct(product);
-    setActivePage("productDetails");
-  };
-
-  // Update Quantity
   const updateQuantity = (productId, change) => {
     setCartItems((previousItems) =>
       previousItems
@@ -114,55 +107,89 @@ function App() {
     );
   };
 
-  // Remove Product from Cart
   const removeFromCart = (productId) => {
     setCartItems((previousItems) =>
       previousItems.filter((item) => item.id !== productId)
     );
   };
 
-  // Add Product to Wishlist
-  const handleAddToWishlist = (product) => {
-    const alreadyExists = wishlistItems.some(
-      (item) => item.id === product.id
-    );
+  // Product Details
+  const handleViewDetails = (product) => {
+    setSelectedProduct(product);
+    setActivePage("productDetails");
+  };
 
-    if (alreadyExists) {
+  // Wishlist
+  const handleAddToWishlist = (product) => {
+    if (wishlistItems.some((item) => item.id === product.id)) {
       alert("Product already in Wishlist! ❤️");
       return;
     }
 
-    const updatedWishlist = [...wishlistItems, product];
+    const updated = [...wishlistItems, product];
 
-    setWishlistItems(updatedWishlist);
-
-    localStorage.setItem(
-      "shopSphereWishlist",
-      JSON.stringify(updatedWishlist)
-    );
+    setWishlistItems(updated);
+    localStorage.setItem("shopSphereWishlist", JSON.stringify(updated));
 
     alert("Added to Wishlist! ❤️");
   };
 
-  // Remove Product from Wishlist
   const handleRemoveFromWishlist = (productId) => {
-    const updatedWishlist = wishlistItems.filter(
+    const updated = wishlistItems.filter(
       (item) => item.id !== productId
     );
 
-    setWishlistItems(updatedWishlist);
+    setWishlistItems(updated);
+    localStorage.setItem("shopSphereWishlist", JSON.stringify(updated));
+  };
+
+  const handleWishlistAddToCart = (product) => {
+    handleAddToCart(product);
+    setActivePage("cart");
+  };
+
+  // Submit Review
+  const handleAddReview = (productId, reviewData) => {
+    const updatedReviews = {
+      ...reviews,
+      [productId]: [
+        ...(reviews[productId] || []),
+        {
+          id: Date.now(),
+          ...reviewData,
+          date: new Date().toLocaleDateString("en-IN"),
+        },
+      ],
+    };
+
+    setReviews(updatedReviews);
 
     localStorage.setItem(
-      "shopSphereWishlist",
-      JSON.stringify(updatedWishlist)
+      "shopSphereReviews",
+      JSON.stringify(updatedReviews)
     );
   };
 
-  // Add Wishlist Product to Cart
-  const handleWishlistAddToCart = (product) => {
-    handleAddToCart(product);
+  // Get Product Average Rating
+  const getProductRating = (product) => {
+    const productReviews = reviews[product.id] || [];
 
-    setActivePage("cart");
+    if (productReviews.length === 0) {
+      return {
+        average: product.rating || 0,
+        count: 0,
+      };
+    }
+
+    const total = productReviews.reduce(
+      (sum, review) => sum + Number(review.rating),
+      0
+    );
+
+    return {
+      average: (total / productReviews.length).toFixed(1),
+      count: productReviews.length,
+    };
   };
 
   // Place Order
@@ -182,14 +209,10 @@ function App() {
       ),
     };
 
-    const updatedOrders = [...orders, newOrder];
+    const updated = [...orders, newOrder];
 
-    setOrders(updatedOrders);
-
-    localStorage.setItem(
-      "shopSphereOrders",
-      JSON.stringify(updatedOrders)
-    );
+    setOrders(updated);
+    localStorage.setItem("shopSphereOrders", JSON.stringify(updated));
 
     setCartItems([]);
     setActivePage("success");
@@ -204,9 +227,7 @@ function App() {
   // Signup
   const handleSignup = (formData) => {
     console.log("Signup Details:", formData);
-
     alert("Account created successfully! 🎉");
-
     setActivePage("login");
   };
 
@@ -220,19 +241,16 @@ function App() {
     );
   };
 
-  // Cart Count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  // Wishlist Count
   const wishlistCount = wishlistItems.length;
 
   return (
     <div className={`app ${theme}`}>
 
-      {/* Navbar */}
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -246,7 +264,6 @@ function App() {
         wishlistCount={wishlistCount}
       />
 
-      {/* Wishlist Page */}
       {activePage === "wishlist" ? (
 
         <Wishlist
@@ -289,6 +306,8 @@ function App() {
           product={selectedProduct}
           onAddToCart={handleAddToCart}
           onContinueShopping={() => setActivePage("home")}
+          reviews={reviews[selectedProduct?.id] || []}
+          onAddReview={handleAddReview}
         />
 
       ) : activePage === "orders" ? (
@@ -320,7 +339,7 @@ function App() {
 
       ) : (
 
-       <Home
+        <Home
   searchQuery={searchQuery}
   selectedCategory={selectedCategory}
   onCategorySelect={setSelectedCategory}
@@ -328,6 +347,8 @@ function App() {
   onViewDetails={handleViewDetails}
   onAddToWishlist={handleAddToWishlist}
   wishlistItems={wishlistItems}
+  reviews={reviews}
+  getProductRating={getProductRating}
 />
 
       )}

@@ -1,3 +1,4 @@
+
 import products from "../data/products";
 import categories from "../data/categories";
 import ProductCard from "../components/ProductCard";
@@ -10,10 +11,9 @@ function Home({
   onAddToCart,
   onViewDetails,
   onAddToWishlist,
-  wishlistItems
+  wishlistItems,
+  getProductRating
 }) {
-
-  // Search and Category Filtering
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -27,7 +27,6 @@ function Home({
 
   return (
     <>
-      {/* Hero Section */}
       <section className="hero" id="home">
         <div className="hero-content">
           <span className="tagline">NEW COLLECTION 2026</span>
@@ -58,7 +57,6 @@ function Home({
         </div>
       </section>
 
-      {/* Categories Section */}
       <section className="categories-section" id="categories">
         <h2>Shop By Categories</h2>
         <p>Explore products by your favourite categories</p>
@@ -74,7 +72,6 @@ function Home({
         </div>
       </section>
 
-      {/* Products Section */}
       <section className="products-section" id="products">
         <div className="products-header">
           <div>
@@ -100,7 +97,6 @@ function Home({
           </span>
         </div>
 
-        {/* Clear Category Filter */}
         {selectedCategory && (
           <button
             className="clear-filter-btn"
@@ -110,21 +106,26 @@ function Home({
           </button>
         )}
 
-        {/* Products Grid */}
         <div className="products-grid">
           {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={onAddToCart}
-                onViewDetails={onViewDetails}
-                onAddToWishlist={onAddToWishlist}
-                isWishlisted={wishlistItems.some(
-                  (item) => item.id === product.id
-                )}
-              />
-            ))
+            filteredProducts.map((product) => {
+              const productRating = getProductRating(product);
+
+              return (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onAddToCart={onAddToCart}
+                  onViewDetails={onViewDetails}
+                  onAddToWishlist={onAddToWishlist}
+                  isWishlisted={wishlistItems.some(
+                    (item) => item.id === product.id
+                  )}
+                  averageRating={productRating.average}
+                  reviewCount={productRating.count}
+                />
+              );
+            })
           ) : (
             <h3 className="no-results">
               No products found!
