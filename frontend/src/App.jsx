@@ -349,6 +349,7 @@ function App() {
   wishlistItems={wishlistItems}
   reviews={reviews}
   getProductRating={getProductRating}
+  onSearch={setSearchQuery}
 />
 
       )}

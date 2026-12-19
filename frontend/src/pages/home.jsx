@@ -1,19 +1,25 @@
-
+import { useState } from "react";
 import products from "../data/products";
 import categories from "../data/categories";
 import ProductCard from "../components/ProductCard";
 import CategoryCard from "../components/CategoryCard";
 
 function Home({
-  searchQuery,
+  searchQuery = "",
   selectedCategory,
   onCategorySelect,
   onAddToCart,
   onViewDetails,
   onAddToWishlist,
-  wishlistItems,
-  getProductRating
+  wishlistItems = [],
+  getProductRating,
+  onSearch
 }) {
+  const [sortBy, setSortBy] = useState("default");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+
+  // Filter Products
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -22,11 +28,55 @@ function Home({
     const matchesCategory =
       !selectedCategory || product.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
+    const matchesMinPrice =
+      minPrice === "" || product.price >= Number(minPrice);
+
+    const matchesMaxPrice =
+      maxPrice === "" || product.price <= Number(maxPrice);
+
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesMinPrice &&
+      matchesMaxPrice
+    );
   });
+
+  // Sort Products
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    switch (sortBy) {
+      case "price-low":
+        return a.price - b.price;
+
+      case "price-high":
+        return b.price - a.price;
+
+      case "rating":
+        return (
+          (getProductRating?.(b)?.average ?? b.rating) -
+          (getProductRating?.(a)?.average ?? a.rating)
+        );
+
+      case "name":
+        return a.name.localeCompare(b.name);
+
+      default:
+        return 0;
+    }
+  });
+
+  // Clear All Filters
+  const handleClearFilters = () => {
+    setSortBy("default");
+    setMinPrice("");
+    setMaxPrice("");
+    onCategorySelect("");
+    onSearch?.("");
+  };
 
   return (
     <>
+      {/* HERO SECTION */}
       <section className="hero" id="home">
         <div className="hero-content">
           <span className="tagline">NEW COLLECTION 2026</span>
@@ -42,8 +92,25 @@ function Home({
           </p>
 
           <div className="hero-buttons">
-            <button className="shop-btn">Shop Now →</button>
-            <button className="explore-btn">
+            <button
+              className="shop-btn"
+              onClick={() =>
+                document.getElementById("products")?.scrollIntoView({
+                  behavior: "smooth"
+                })
+              }
+            >
+              Shop Now →
+            </button>
+
+            <button
+              className="explore-btn"
+              onClick={() =>
+                document.getElementById("categories")?.scrollIntoView({
+                  behavior: "smooth"
+                })
+              }
+            >
               Explore Collection
             </button>
           </div>
@@ -57,6 +124,7 @@ function Home({
         </div>
       </section>
 
+      {/* CATEGORIES SECTION */}
       <section className="categories-section" id="categories">
         <h2>Shop By Categories</h2>
         <p>Explore products by your favourite categories</p>
@@ -72,7 +140,9 @@ function Home({
         </div>
       </section>
 
+      {/* PRODUCTS SECTION */}
       <section className="products-section" id="products">
+
         <div className="products-header">
           <div>
             <span className="section-tag">OUR COLLECTION</span>
@@ -93,23 +163,79 @@ function Home({
           </div>
 
           <span className="product-count">
-            {filteredProducts.length} Products
+            {sortedProducts.length} Products
           </span>
         </div>
 
-        {selectedCategory && (
+        {/* ADVANCED FILTERS */}
+        <div className="advanced-filters">
+
+          <div className="filter-group">
+            <label>Sort Products</label>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="default">Default Sorting</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+
+          <div className="filter-group price-filter">
+            <label>Minimum Price (₹)</label>
+
+            <input
+              type="number"
+              min="0"
+              placeholder="Min Price"
+              value={minPrice}
+              onChange={(e) => setMinPrice(e.target.value)}
+            />
+          </div>
+
+          <div className="filter-group price-filter">
+            <label>Maximum Price (₹)</label>
+
+            <input
+              type="number"
+              min="0"
+              placeholder="Max Price"
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(e.target.value)}
+            />
+          </div>
+
           <button
-            className="clear-filter-btn"
-            onClick={() => onCategorySelect("")}
+            className="clear-all-filters"
+            onClick={handleClearFilters}
           >
-            Clear Category Filter ✕
+            Clear All ✕
           </button>
+
+        </div>
+
+        {/* ACTIVE FILTER */}
+        {selectedCategory && (
+          <div className="active-filter">
+            Category: {selectedCategory}
+
+            <button onClick={() => onCategorySelect("")}>
+              ✕
+            </button>
+          </div>
         )}
 
+        {/* PRODUCT GRID */}
         <div className="products-grid">
-          {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => {
-              const productRating = getProductRating(product);
+          {sortedProducts.length > 0 ? (
+            sortedProducts.map((product) => {
+              const productRating = getProductRating
+                ? getProductRating(product)
+                : { average: product.rating, count: 0 };
 
               return (
                 <ProductCard
@@ -128,10 +254,11 @@ function Home({
             })
           ) : (
             <h3 className="no-results">
-              No products found!
+              No products found! Try changing your filters.
             </h3>
           )}
         </div>
+
       </section>
     </>
   );
