@@ -13,7 +13,9 @@ function Home({
   onAddToWishlist,
   wishlistItems = [],
   getProductRating,
-  onSearch
+  onSearch,
+  getAvailableStock,
+  cartItems = []
 }) {
   const [sortBy, setSortBy] = useState("default");
   const [minPrice, setMinPrice] = useState("");
@@ -53,8 +55,8 @@ function Home({
 
       case "rating":
         return (
-          (getProductRating?.(b)?.average ?? b.rating) -
-          (getProductRating?.(a)?.average ?? a.rating)
+          Number(getProductRating?.(b)?.average ?? b.rating) -
+          Number(getProductRating?.(a)?.average ?? a.rating)
         );
 
       case "name":
@@ -218,7 +220,7 @@ function Home({
 
         </div>
 
-        {/* ACTIVE FILTER */}
+        {/* ACTIVE CATEGORY */}
         {selectedCategory && (
           <div className="active-filter">
             Category: {selectedCategory}
@@ -231,11 +233,21 @@ function Home({
 
         {/* PRODUCT GRID */}
         <div className="products-grid">
+
           {sortedProducts.length > 0 ? (
+
             sortedProducts.map((product) => {
               const productRating = getProductRating
                 ? getProductRating(product)
                 : { average: product.rating, count: 0 };
+
+              const cartQuantity =
+                cartItems.find((item) => item.id === product.id)
+                  ?.quantity || 0;
+
+              const availableStock = getAvailableStock
+                ? getAvailableStock(product.id)
+                : Math.max(0, (product.stock || 0) - cartQuantity);
 
               return (
                 <ProductCard
@@ -249,16 +261,21 @@ function Home({
                   )}
                   averageRating={productRating.average}
                   reviewCount={productRating.count}
+                  cartQuantity={cartQuantity}
+                  availableStock={availableStock}
                 />
               );
             })
+
           ) : (
+
             <h3 className="no-results">
               No products found! Try changing your filters.
             </h3>
-          )}
-        </div>
 
+          )}
+
+        </div>
       </section>
     </>
   );

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import Navbar from "./components/Navbar";
@@ -13,6 +12,7 @@ import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
 import Wishlist from "./pages/Wishlist";
+import products from "./data/products";
 
 function App() {
   const [theme, setTheme] = useState("dark");
@@ -22,6 +22,30 @@ function App() {
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activePage, setActivePage] = useState("home");
+
+  // Inventory Management
+  const [inventory, setInventory] = useState(() => {
+    try {
+      const savedInventory = JSON.parse(
+        localStorage.getItem("shopSphereInventory")
+      );
+
+      if (savedInventory) {
+        return {
+          ...Object.fromEntries(
+            products.map((product) => [product.id, product.stock])
+          ),
+          ...savedInventory,
+        };
+      }
+    } catch {
+      // Use default product stock
+    }
+
+    return Object.fromEntries(
+      products.map((product) => [product.id, product.stock])
+    );
+  });
 
   // Orders
   const [orders, setOrders] = useState(() => {
@@ -76,8 +100,28 @@ function App() {
     setTheme((prev) => prev === "dark" ? "light" : "dark");
   };
 
-  // Cart
+  // Get Available Stock
+  const getAvailableStock = (productId) => {
+    const productStock = inventory[productId] ?? 0;
+
+    const cartItem = cartItems.find(
+      (item) => item.id === productId
+    );
+
+    const cartQuantity = cartItem ? cartItem.quantity : 0;
+
+    return Math.max(0, productStock - cartQuantity);
+  };
+
+  // Cart - Add Product
   const handleAddToCart = (product) => {
+    const availableStock = getAvailableStock(product.id);
+
+    if (availableStock <= 0) {
+      alert("Sorry! This product is out of stock.");
+      return;
+    }
+
     setCartItems((previousItems) => {
       const existing = previousItems.find(
         (item) => item.id === product.id
@@ -91,22 +135,48 @@ function App() {
         );
       }
 
-      return [...previousItems, { ...product, quantity: 1 }];
+      return [
+        ...previousItems,
+        { ...product, quantity: 1 },
+      ];
+    });
+
+    alert("Product added to cart! 🛒");
+  };
+
+  // Update Cart Quantity
+  const updateQuantity = (productId, change) => {
+    setCartItems((previousItems) => {
+      const existing = previousItems.find(
+        (item) => item.id === productId
+      );
+
+      if (!existing) return previousItems;
+
+      const newQuantity = existing.quantity + change;
+
+      if (newQuantity <= 0) {
+        return previousItems.filter(
+          (item) => item.id !== productId
+        );
+      }
+
+      const availableStock = inventory[productId] ?? 0;
+
+      if (newQuantity > availableStock) {
+        alert(`Only ${availableStock} items available in stock!`);
+        return previousItems;
+      }
+
+      return previousItems.map((item) =>
+        item.id === productId
+          ? { ...item, quantity: newQuantity }
+          : item
+      );
     });
   };
 
-  const updateQuantity = (productId, change) => {
-    setCartItems((previousItems) =>
-      previousItems
-        .map((item) =>
-          item.id === productId
-            ? { ...item, quantity: item.quantity + change }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
+  // Remove From Cart
   const removeFromCart = (productId) => {
     setCartItems((previousItems) =>
       previousItems.filter((item) => item.id !== productId)
@@ -129,7 +199,11 @@ function App() {
     const updated = [...wishlistItems, product];
 
     setWishlistItems(updated);
-    localStorage.setItem("shopSphereWishlist", JSON.stringify(updated));
+
+    localStorage.setItem(
+      "shopSphereWishlist",
+      JSON.stringify(updated)
+    );
 
     alert("Added to Wishlist! ❤️");
   };
@@ -140,7 +214,11 @@ function App() {
     );
 
     setWishlistItems(updated);
-    localStorage.setItem("shopSphereWishlist", JSON.stringify(updated));
+
+    localStorage.setItem(
+      "shopSphereWishlist",
+      JSON.stringify(updated)
+    );
   };
 
   const handleWishlistAddToCart = (product) => {
@@ -192,12 +270,31 @@ function App() {
     };
   };
 
-  // Place Order
+  // Place Order with Stock Validation
   const handlePlaceOrder = () => {
     if (cartItems.length === 0) {
       alert("Your cart is empty!");
       return;
     }
+
+    // Validate stock before placing order
+    for (const item of cartItems) {
+      const availableStock = inventory[item.id] ?? 0;
+
+      if (item.quantity > availableStock) {
+        alert(
+          `Insufficient stock for ${item.name}. Available: ${availableStock}`
+        );
+        return;
+      }
+    }
+
+    // Reduce inventory after successful validation
+    const updatedInventory = { ...inventory };
+
+    cartItems.forEach((item) => {
+      updatedInventory[item.id] -= item.quantity;
+    });
 
     const newOrder = {
       id: "ORD-" + Date.now(),
@@ -209,10 +306,21 @@ function App() {
       ),
     };
 
-    const updated = [...orders, newOrder];
+    const updatedOrders = [...orders, newOrder];
 
-    setOrders(updated);
-    localStorage.setItem("shopSphereOrders", JSON.stringify(updated));
+    setInventory(updatedInventory);
+
+    localStorage.setItem(
+      "shopSphereInventory",
+      JSON.stringify(updatedInventory)
+    );
+
+    setOrders(updatedOrders);
+
+    localStorage.setItem(
+      "shopSphereOrders",
+      JSON.stringify(updatedOrders)
+    );
 
     setCartItems([]);
     setActivePage("success");
@@ -308,6 +416,11 @@ function App() {
           onContinueShopping={() => setActivePage("home")}
           reviews={reviews[selectedProduct?.id] || []}
           onAddReview={handleAddReview}
+          availableStock={
+            selectedProduct
+              ? getAvailableStock(selectedProduct.id)
+              : 0
+          }
         />
 
       ) : activePage === "orders" ? (
@@ -340,17 +453,19 @@ function App() {
       ) : (
 
         <Home
-  searchQuery={searchQuery}
-  selectedCategory={selectedCategory}
-  onCategorySelect={setSelectedCategory}
-  onAddToCart={handleAddToCart}
-  onViewDetails={handleViewDetails}
-  onAddToWishlist={handleAddToWishlist}
-  wishlistItems={wishlistItems}
-  reviews={reviews}
-  getProductRating={getProductRating}
-  onSearch={setSearchQuery}
-/>
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          onCategorySelect={setSelectedCategory}
+          onAddToCart={handleAddToCart}
+          onViewDetails={handleViewDetails}
+          onAddToWishlist={handleAddToWishlist}
+          wishlistItems={wishlistItems}
+          reviews={reviews}
+          getProductRating={getProductRating}
+          onSearch={setSearchQuery}
+          getAvailableStock={getAvailableStock}
+          cartItems={cartItems}
+        />
 
       )}
 
