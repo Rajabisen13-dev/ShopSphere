@@ -12,7 +12,9 @@ import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
 import Wishlist from "./pages/Wishlist";
+
 import products from "./data/products";
+import coupons from "./data/coupons";
 
 function App() {
   const [theme, setTheme] = useState("dark");
@@ -22,6 +24,10 @@ function App() {
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activePage, setActivePage] = useState("home");
+
+  // Coupon States
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponMessage, setCouponMessage] = useState("");
 
   // Inventory Management
   const [inventory, setInventory] = useState(() => {
@@ -59,13 +65,15 @@ function App() {
   // Profile
   const [userProfile, setUserProfile] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("shopSphereProfile")) || {
-        name: "ShopSphere User",
-        email: "user@example.com",
-        phone: "",
-        address: "",
-        image: "",
-      };
+      return (
+        JSON.parse(localStorage.getItem("shopSphereProfile")) || {
+          name: "ShopSphere User",
+          email: "user@example.com",
+          phone: "",
+          address: "",
+          image: "",
+        }
+      );
     } catch {
       return {
         name: "ShopSphere User",
@@ -97,7 +105,61 @@ function App() {
 
   // Theme
   const toggleTheme = () => {
-    setTheme((prev) => prev === "dark" ? "light" : "dark");
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  // Calculate Subtotal
+  const subtotal = cartItems.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+
+  // Calculate Discount
+  const discountAmount = appliedCoupon
+    ? appliedCoupon.type === "percentage"
+      ? (subtotal * appliedCoupon.value) / 100
+      : Math.min(subtotal, appliedCoupon.value)
+    : 0;
+
+  // Final Amount
+  const finalTotal = Math.max(0, subtotal - discountAmount);
+
+  // Apply Coupon
+  const handleApplyCoupon = (couponCode) => {
+    const code = (couponCode || "").trim().toUpperCase();
+
+    if (!code) {
+      setCouponMessage("Please enter a coupon code!");
+      setAppliedCoupon(null);
+      return;
+    }
+
+    const coupon = coupons.find((item) => item.code === code);
+
+    if (!coupon) {
+      setCouponMessage("Invalid coupon code!");
+      setAppliedCoupon(null);
+      return;
+    }
+
+    if (subtotal < coupon.minOrder) {
+      setCouponMessage(
+        `Minimum order amount ₹${coupon.minOrder.toLocaleString(
+          "en-IN"
+        )} required!`
+      );
+      setAppliedCoupon(null);
+      return;
+    }
+
+    setAppliedCoupon(coupon);
+    setCouponMessage(`${coupon.code} applied successfully! 🎉`);
+  };
+
+  // Remove Coupon
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponMessage("Coupon removed!");
   };
 
   // Get Available Stock
@@ -135,10 +197,7 @@ function App() {
         );
       }
 
-      return [
-        ...previousItems,
-        { ...product, quantity: 1 },
-      ];
+      return [...previousItems, { ...product, quantity: 1 }];
     });
 
     alert("Product added to cart! 🛒");
@@ -277,7 +336,7 @@ function App() {
       return;
     }
 
-    // Validate stock before placing order
+    // Validate Stock
     for (const item of cartItems) {
       const availableStock = inventory[item.id] ?? 0;
 
@@ -289,25 +348,37 @@ function App() {
       }
     }
 
-    // Reduce inventory after successful validation
+    // Validate Coupon Minimum Order
+    if (appliedCoupon && subtotal < appliedCoupon.minOrder) {
+      alert(
+        `Coupon requires a minimum order of ₹${appliedCoupon.minOrder}!`
+      );
+      setAppliedCoupon(null);
+      setCouponMessage("Coupon removed because cart total is below minimum.");
+      return;
+    }
+
+    // Reduce Inventory
     const updatedInventory = { ...inventory };
 
     cartItems.forEach((item) => {
       updatedInventory[item.id] -= item.quantity;
     });
 
+    // Create New Order
     const newOrder = {
       id: "ORD-" + Date.now(),
       date: new Date().toLocaleDateString("en-IN"),
       items: [...cartItems],
-      total: cartItems.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0
-      ),
+      subtotal: subtotal,
+      discount: discountAmount,
+      couponCode: appliedCoupon?.code || null,
+      total: finalTotal,
     };
 
     const updatedOrders = [...orders, newOrder];
 
+    // Update Inventory
     setInventory(updatedInventory);
 
     localStorage.setItem(
@@ -315,6 +386,7 @@ function App() {
       JSON.stringify(updatedInventory)
     );
 
+    // Update Orders
     setOrders(updatedOrders);
 
     localStorage.setItem(
@@ -322,7 +394,11 @@ function App() {
       JSON.stringify(updatedOrders)
     );
 
+    // Clear Cart and Coupon
     setCartItems([]);
+    setAppliedCoupon(null);
+    setCouponMessage("");
+
     setActivePage("success");
   };
 
@@ -349,6 +425,7 @@ function App() {
     );
   };
 
+  // Cart Count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -358,7 +435,6 @@ function App() {
 
   return (
     <div className={`app ${theme}`}>
-
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -373,43 +449,32 @@ function App() {
       />
 
       {activePage === "wishlist" ? (
-
         <Wishlist
           wishlistItems={wishlistItems}
           onRemove={handleRemoveFromWishlist}
           onAddToCart={handleWishlistAddToCart}
         />
-
       ) : activePage === "profile" ? (
-
         <Profile
           profile={userProfile}
           onSave={handleSaveProfile}
         />
-
       ) : activePage === "signup" ? (
-
         <Signup
           onSignup={handleSignup}
           onLoginClick={() => setActivePage("login")}
         />
-
       ) : activePage === "forgotPassword" ? (
-
         <ForgotPassword
           onBackToLogin={() => setActivePage("login")}
         />
-
       ) : activePage === "login" ? (
-
         <Login
           onLogin={handleLogin}
           onCreateAccount={() => setActivePage("signup")}
           onForgotPassword={() => setActivePage("forgotPassword")}
         />
-
       ) : activePage === "productDetails" ? (
-
         <ProductDetails
           product={selectedProduct}
           onAddToCart={handleAddToCart}
@@ -422,26 +487,24 @@ function App() {
               : 0
           }
         />
-
       ) : activePage === "orders" ? (
-
         <Orders orders={orders} />
-
       ) : activePage === "success" ? (
-
         <Success
           onContinueShopping={() => setActivePage("home")}
         />
-
       ) : activePage === "checkout" ? (
-
         <Checkout
           cartItems={cartItems}
           onPlaceOrder={handlePlaceOrder}
+          appliedCoupon={appliedCoupon}
+          couponMessage={couponMessage}
+          onApplyCoupon={handleApplyCoupon}
+          onRemoveCoupon={handleRemoveCoupon}
+          discountAmount={discountAmount}
+          finalTotal={finalTotal}
         />
-
       ) : activePage === "cart" ? (
-
         <Cart
           cartItems={cartItems}
           updateQuantity={updateQuantity}
@@ -449,9 +512,7 @@ function App() {
           onContinueShopping={() => setActivePage("home")}
           onCheckout={() => setActivePage("checkout")}
         />
-
       ) : (
-
         <Home
           searchQuery={searchQuery}
           selectedCategory={selectedCategory}
@@ -466,9 +527,7 @@ function App() {
           getAvailableStock={getAvailableStock}
           cartItems={cartItems}
         />
-
       )}
-
     </div>
   );
 }

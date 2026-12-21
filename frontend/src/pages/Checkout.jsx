@@ -1,15 +1,35 @@
+import { useState } from "react";
 
-function Checkout({ cartItems ,onPlaceOrder }) {
+function Checkout({
+  cartItems,
+  onPlaceOrder,
+  appliedCoupon,
+  couponMessage,
+  onApplyCoupon,
+  onRemoveCoupon,
+  discountAmount = 0,
+  finalTotal,
+}) {
+ const [couponCode, setCouponCode] = useState("");
+
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
 
- const handlePlaceOrder = (e) => {
-  e.preventDefault();
+  const calculatedFinalTotal =
+    finalTotal !== undefined
+      ? finalTotal
+      : totalPrice - discountAmount;
 
-  onPlaceOrder();
-};
+  const handlePlaceOrder = (e) => {
+    e.preventDefault();
+    onPlaceOrder();
+  };
+
+  const handleCouponApply = () => {
+    onApplyCoupon(couponCode);
+  };
 
   return (
     <section className="checkout-section">
@@ -46,7 +66,10 @@ function Checkout({ cartItems ,onPlaceOrder }) {
               required
             ></textarea>
 
-            <button type="submit">
+            <button
+              type="submit"
+              disabled={cartItems.length === 0}
+            >
               Place Order
             </button>
           </form>
@@ -62,14 +85,81 @@ function Checkout({ cartItems ,onPlaceOrder }) {
               </span>
 
               <span>
-                ₹{item.price * item.quantity}
+                ₹{(item.price * item.quantity).toLocaleString("en-IN")}
               </span>
             </div>
           ))}
 
+          <hr />
+
           <h3>
-            Total: ₹{totalPrice.toLocaleString("en-IN")}
+            Subtotal: ₹{totalPrice.toLocaleString("en-IN")}
           </h3>
+
+          {/* Coupon Section */}
+          <div className="coupon-section">
+            <h3>🎟️ Apply Coupon</h3>
+
+            {!appliedCoupon ? (
+              <div className="coupon-input-box">
+                <input
+                  type="text"
+                  placeholder="Enter coupon code"
+                  value={couponCode}
+                  onChange={(e) =>
+                    setCouponCode(e.target.value.toUpperCase())
+                  }
+                />
+
+                <button
+                  type="button"
+                  onClick={handleCouponApply}
+                >
+                  Apply
+                </button>
+              </div>
+            ) : (
+              <div className="applied-coupon">
+                <p>
+                  ✅ {appliedCoupon.code} Applied Successfully!
+                </p>
+
+                <button
+                  type="button"
+                  onClick={onRemoveCoupon}
+                >
+                  Remove Coupon
+                </button>
+              </div>
+            )}
+
+            {couponMessage && (
+              <p className="coupon-message">
+                {couponMessage}
+              </p>
+            )}
+          </div>
+
+          <hr />
+
+          <div className="summary-item">
+            <span>Subtotal</span>
+            <span>₹{totalPrice.toLocaleString("en-IN")}</span>
+          </div>
+
+          <div className="summary-item discount-row">
+            <span>Discount</span>
+            <span>
+              - ₹{discountAmount.toLocaleString("en-IN")}
+            </span>
+          </div>
+
+          <hr />
+
+          <h2 className="final-total">
+            Final Total: ₹
+            {calculatedFinalTotal.toLocaleString("en-IN")}
+          </h2>
         </div>
 
       </div>
