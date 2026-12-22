@@ -4,13 +4,13 @@ function Navbar({
   theme,
   toggleTheme,
   onSearch,
-  cartCount,
-  wishlistCount,
+  cartCount = 0,
+  wishlistCount = 0,
   onWishlistClick,
   onCartClick,
   onOrdersClick,
   onLoginClick,
-  onProfileClick
+  onProfileClick,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -20,30 +20,76 @@ function Navbar({
     e.preventDefault();
     onSearch(searchText.trim());
     setSearchOpen(false);
+    setMenuOpen(false);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   return (
     <nav className="navbar">
 
       {/* Logo */}
-      <h2 className="logo">
+      <h2 className="logo" onClick={closeMenu}>
         Shop<span>Sphere.</span>
       </h2>
 
-      {/* Navigation Links */}
+      {/* Desktop Navigation */}
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-        <a href="#products" onClick={() => setMenuOpen(false)}>Products</a>
-        <a href="#categories" onClick={() => setMenuOpen(false)}>Categories</a>
-        <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+        <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#products" onClick={closeMenu}>Products</a>
+        <a href="#categories" onClick={closeMenu}>Categories</a>
+        <a href="#about" onClick={closeMenu}>About</a>
+
+        {/* Mobile Navigation Actions */}
+        <div className="mobile-nav-actions">
+
+          <button onClick={() => {
+            onLoginClick?.();
+            closeMenu();
+          }}>
+            🔐 Login
+          </button>
+
+          <button onClick={() => {
+            onProfileClick?.();
+            closeMenu();
+          }}>
+            👤 My Profile
+          </button>
+
+          <button onClick={() => {
+            onWishlistClick?.();
+            closeMenu();
+          }}>
+            ❤️ Wishlist ({wishlistCount})
+          </button>
+
+          <button onClick={() => {
+            onCartClick?.();
+            closeMenu();
+          }}>
+            🛒 Cart ({cartCount})
+          </button>
+
+          <button onClick={() => {
+            onOrdersClick?.();
+            closeMenu();
+          }}>
+            📦 My Orders
+          </button>
+
+        </div>
       </div>
 
-      {/* Navigation Actions */}
+      {/* Desktop Actions */}
       <div className="nav-actions">
 
         <button
           className="search-btn"
           onClick={() => setSearchOpen(!searchOpen)}
+          aria-label="Search"
         >
           🔍
         </button>
@@ -51,25 +97,19 @@ function Navbar({
         <button
           className="theme-btn"
           onClick={toggleTheme}
+          aria-label="Toggle theme"
         >
           {theme === "dark" ? "☀️" : "🌙"}
         </button>
 
-        <button
-          className="login-btn"
-          onClick={onLoginClick}
-        >
+        <button className="login-btn" onClick={onLoginClick}>
           Login
         </button>
 
-        <button
-          className="login-btn"
-          onClick={onProfileClick}
-        >
+        <button className="login-btn" onClick={onProfileClick}>
           👤 My Profile
         </button>
 
-        {/* Wishlist Button */}
         <button
           className="wishlist-nav-btn"
           onClick={onWishlistClick}
@@ -77,19 +117,11 @@ function Navbar({
           ❤️ Wishlist ({wishlistCount})
         </button>
 
-        {/* Cart Button */}
-        <button
-          className="cart-btn"
-          onClick={onCartClick}
-        >
+        <button className="cart-btn" onClick={onCartClick}>
           🛒 Cart ({cartCount})
         </button>
 
-        {/* Orders Button */}
-        <button
-          className="orders-btn"
-          onClick={onOrdersClick}
-        >
+        <button className="orders-btn" onClick={onOrdersClick}>
           📦 My Orders
         </button>
 
@@ -105,16 +137,16 @@ function Navbar({
             onChange={(e) => setSearchText(e.target.value)}
           />
 
-          <button type="submit">
-            Search
-          </button>
+          <button type="submit">Search</button>
         </form>
       )}
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Button */}
       <button
         className="menu-btn"
         onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
       >
         {menuOpen ? "✕" : "☰"}
       </button>

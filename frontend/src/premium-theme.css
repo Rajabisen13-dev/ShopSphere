@@ -1,0 +1,288 @@
+/* =========================================================
+   SHOPSPHERE — PREMIUM VISUAL SYSTEM
+   Add this file AFTER your existing main CSS import.
+   Keeps existing component layouts and functionality intact.
+========================================================= */
+
+:root {
+  --ss-bg: #0b0b14;
+  --ss-bg-soft: #11111d;
+  --ss-surface: rgba(25, 24, 39, 0.88);
+  --ss-surface-2: #191827;
+  --ss-border: rgba(183, 156, 255, 0.18);
+  --ss-border-hover: rgba(183, 156, 255, 0.48);
+  --ss-text: #f5f2ff;
+  --ss-muted: #aaa5bd;
+  --ss-primary: #a78bfa;
+  --ss-primary-2: #8b5cf6;
+  --ss-pink: #e9a8f5;
+  --ss-success: #34d399;
+  --ss-danger: #fb7185;
+  --ss-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+  --ss-glow: 0 0 28px rgba(167, 139, 250, .16);
+  --ss-radius: 20px;
+  --ss-transition:  .28s cubic-bezier(.2,.75,.25,1);
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(139,92,246,.10), transparent 34%),
+    radial-gradient(ellipse at 95% 35%, rgba(233,168,245,.055), transparent 30%),
+    var(--ss-bg);
+  color: var(--ss-text);
+  transition: background .35s ease, color .35s ease;
+}
+
+.app.dark {
+  --ss-card: #171625;
+  --ss-input: #10101b;
+  --ss-line: rgba(255,255,255,.09);
+  --ss-copy: #f5f2ff;
+  --ss-subcopy: #aaa5bd;
+}
+
+.app.light {
+  --ss-bg: #f7f5ff;
+  --ss-bg-soft: #efebfa;
+  --ss-surface: rgba(255,255,255,.92);
+  --ss-surface-2: #fff;
+  --ss-border: rgba(124, 58, 237, .15);
+  --ss-border-hover: rgba(124, 58, 237, .38);
+  --ss-text: #211b32;
+  --ss-muted: #706981;
+  --ss-card: #fff;
+  --ss-input: #faf9ff;
+  --ss-line: rgba(49, 36, 77, .10);
+  --ss-copy: #211b32;
+  --ss-subcopy: #706981;
+  --ss-shadow: 0 16px 42px rgba(64, 42, 105, .09);
+  --ss-glow: 0 0 24px rgba(139,92,246,.10);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(167,139,250,.16), transparent 34%),
+    radial-gradient(ellipse at 95% 35%, rgba(233,168,245,.12), transparent 30%),
+    var(--ss-bg);
+  color: var(--ss-text);
+}
+
+.app, .app * { box-sizing: border-box; }
+.app button, .app a, .app input, .app textarea, .app select { font: inherit; }
+.app button, .app a { -webkit-tap-highlight-color: transparent; }
+.app button { transition: transform var(--ss-transition), box-shadow var(--ss-transition), background var(--ss-transition), border-color var(--ss-transition); }
+.app button:focus-visible, .app a:focus-visible, .app input:focus-visible, .app textarea:focus-visible, .app select:focus-visible {
+  outline: 3px solid rgba(167,139,250,.42);
+  outline-offset: 3px;
+}
+.app img { max-width: 100%; }
+
+/* Global headings and copy */
+.app h1, .app h2, .app h3, .app h4 { color: var(--ss-text); letter-spacing: -.025em; }
+.app p, .app small, .app label { color: var(--ss-muted); }
+.app ::selection { background: rgba(167,139,250,.35); color: var(--ss-text); }
+
+/* Navbar */
+.app .navbar, .app nav {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.app .navbar {
+  background: rgba(14,13,24,.88);
+  border-bottom: 1px solid var(--ss-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+.app.light .navbar { background: rgba(255,255,255,.88); }
+.app .navbar a, .app nav a { transition: color var(--ss-transition); }
+.app .navbar a:hover, .app nav a:hover { color: var(--ss-primary) !important; }
+.app .navbar button, .app nav button, .app .wishlist-nav-btn {
+  border-radius: 12px;
+}
+.app .navbar button:hover, .app nav button:hover, .app .wishlist-nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ss-glow);
+}
+
+/* Main content rhythm */
+.app main, .app .home, .app .home-section { isolation: isolate; }
+.app section:not(.orders-section) { scroll-margin-top: 90px; }
+
+/* Hero */
+.app .hero, .app .hero-section, .app .home-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 30px 30px;
+}
+.app .hero h1, .app .hero-section h1, .app .home-hero h1 {
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.app .hero button, .app .hero-section button, .app .home-hero button {
+  box-shadow: 0 9px 25px rgba(139,92,246,.22);
+}
+
+/* Shared card surfaces */
+.app .product-card, .app .category-card, .app .wishlist-card,
+.app .order-card, .app .profile-card, .app .checkout-form,
+.app .order-summary, .app .cart-item, .app .login-container,
+.app .signup-container, .app .product-details-container {
+  background: var(--ss-surface) !important;
+  color: var(--ss-text);
+  border: 1px solid var(--ss-border) !important;
+  border-radius: var(--ss-radius) !important;
+  box-shadow: var(--ss-shadow);
+  transition: transform var(--ss-transition), box-shadow var(--ss-transition), border-color var(--ss-transition);
+}
+.app .product-card:hover, .app .category-card:hover, .app .wishlist-card:hover,
+.app .order-card:hover, .app .profile-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--ss-border-hover) !important;
+  box-shadow: var(--ss-shadow), var(--ss-glow);
+}
+.app.light .product-card, .app.light .category-card, .app.light .wishlist-card,
+.app.light .order-card, .app.light .profile-card, .app.light .checkout-form,
+.app.light .order-summary, .app.light .cart-item, .app.light .login-container,
+.app.light .signup-container, .app.light .product-details-container {
+  background: var(--ss-surface) !important;
+  color: var(--ss-text);
+}
+
+/* Product cards and imagery */
+.app .product-image, .app .wishlist-image {
+  overflow: hidden;
+  border-radius: 16px;
+}
+.app .product-image img, .app .wishlist-image img {
+  transition: transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.app .product-card:hover .product-image img,
+.app .wishlist-card:hover .wishlist-image img { transform: scale(1.055); }
+.app .product-card h3, .app .wishlist-details h3 { color: var(--ss-text); }
+.app .product-card p, .app .wishlist-details p { color: var(--ss-muted); }
+.app .product-price, .app .wishlist-price, .app .order-total { color: var(--ss-primary) !important; }
+.app .wishlist-heart-btn {
+  border: 1px solid rgba(167,139,250,.25);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+.app .wishlist-heart-btn:hover { transform: scale(1.09); }
+.app .wishlist-heart-btn.active { color: #e11d48; }
+
+/* Buttons — retain each component's sizing */
+.app .add-to-cart-btn, .app .details-add-btn, .app .checkout-btn,
+.app .login-submit-btn, .app .profile-save-btn, .app .wishlist-cart-btn,
+.app .place-order-btn, .app button.primary, .app .primary-btn {
+  border: 0 !important;
+  border-radius: 13px !important;
+  color: #fff !important;
+  background: linear-gradient(120deg, #8b5cf6, #a78bfa 58%, #c084fc) !important;
+  box-shadow: 0 8px 22px rgba(139,92,246,.22);
+  font-weight: 700;
+}
+.app .add-to-cart-btn:hover, .app .details-add-btn:hover, .app .checkout-btn:hover,
+.app .login-submit-btn:hover, .app .profile-save-btn:hover, .app .wishlist-cart-btn:hover,
+.app .place-order-btn:hover, .app button.primary:hover, .app .primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(139,92,246,.32);
+  filter: saturate(1.08);
+}
+.app button:disabled { cursor: not-allowed; filter: grayscale(.25); }
+
+/* Form controls */
+.app input, .app textarea, .app select,
+.app .checkout-form input, .app .checkout-form textarea,
+.app .profile-field input, .app .profile-field textarea,
+.app .login-form input, .app .signup-form input {
+  color: var(--ss-text);
+  background: var(--ss-input);
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+  transition: border-color var(--ss-transition), box-shadow var(--ss-transition), background var(--ss-transition);
+}
+.app input::placeholder, .app textarea::placeholder { color: var(--ss-muted); opacity: .75; }
+.app input:focus, .app textarea:focus, .app select:focus {
+  border-color: var(--ss-primary) !important;
+  box-shadow: 0 0 0 4px rgba(167,139,250,.12);
+  outline: none;
+}
+.app.light input, .app.light textarea, .app.light select {
+  color: #211b32;
+  background: #fbfaff;
+}
+
+/* Checkout and cart */
+.app .checkout-section, .app .cart-section, .app .orders-section,
+.app .profile-section, .app .wishlist-section, .app .login-section,
+.app .signup-section {
+  color: var(--ss-text);
+}
+.app .checkout-form h2, .app .order-summary h2 { color: var(--ss-text); }
+.app .order-summary { position: sticky; top: 100px; }
+.app .coupon-box, .app .coupon-section { border-radius: 14px; }
+.app .cart-item { margin-bottom: 16px; }
+
+/* Authentication, profile, wishlist and orders */
+.app .login-header h1, .app .signup-container h1,
+.app .profile-heading h1, .app .wishlist-heading h1 { color: var(--ss-text); }
+.app .profile-progress, .app .progress-track { border-radius: 16px; }
+.app .progress-fill { background: linear-gradient(90deg,#8b5cf6,#c084fc); }
+.app .order-success-badge { border-radius: 999px; }
+.app .no-orders, .app .empty-wishlist {
+  border: 1px dashed var(--ss-border);
+  border-radius: 22px;
+  background: var(--ss-surface);
+}
+
+/* Orders dashboard ambient backgrounds */
+.app .orders-section {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(139,92,246,.10), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(99,102,241,.08), transparent 42%);
+}
+.app.light .orders-section {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(139,92,246,.09), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(233,168,245,.09), transparent 42%);
+}
+
+/* Smooth entrance motion */
+@keyframes ssFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ssSoftFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.app .product-card, .app .category-card, .app .order-card,
+.app .profile-card, .app .wishlist-card {
+  animation: ssFadeUp .55s both;
+}
+.app .hero-icon-glow, .app .empty-order-animation { animation: ssSoftFloat 4s ease-in-out infinite; }
+
+/* Responsive refinements */
+@media (max-width: 900px) {
+  .app .order-summary { position: static; }
+  .app .checkout-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .app .checkout-section, .app .cart-section, .app .profile-section,
+  .app .wishlist-section, .app .orders-section { padding-left: 16px; padding-right: 16px; }
+  .app .product-card:hover, .app .category-card:hover,
+  .app .wishlist-card:hover, .app .order-card:hover { transform: translateY(-3px); }
+}
+@media (max-width: 480px) {
+  .app { overflow-x: hidden; }
+  .app .checkout-form, .app .order-summary, .app .login-container,
+  .app .signup-container, .app .profile-card { padding: 20px 16px; }
+  .app .orders-hero { flex-direction: column; align-items: flex-start; padding: 25px 20px; }
+  .app .orders-stats { grid-template-columns: 1fr; }
+  .app .order-card-top, .app .order-card-bottom { gap: 12px; flex-wrap: wrap; }
+}
+
+/* Accessibility: honor reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
