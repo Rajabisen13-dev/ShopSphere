@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
@@ -12,7 +11,7 @@ import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
 import Wishlist from "./pages/Wishlist";
-
+import AdminDashboard from "./pages/AdminDashboard";
 import products from "./data/products";
 import coupons from "./data/coupons";
 
@@ -24,6 +23,39 @@ function App() {
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activePage, setActivePage] = useState("home");
+
+  // Browser Back/Forward Navigation
+  useEffect(() => {
+    // Mark the current browser-history entry as the ShopSphere home page.
+    window.history.replaceState({ page: "home" }, "");
+
+    const handlePopState = (event) => {
+      setActivePage(event.state?.page || "home");
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  // Navigate without reloading the website.
+  const navigateTo = (page) => {
+    if (page === activePage) return;
+
+    window.history.pushState({ page }, "");
+    setActivePage(page);
+  };
+
+  // Go to the previous ShopSphere page.
+  const handleGoBack = () => {
+    if (window.history.state?.page) {
+      window.history.back();
+    } else {
+      navigateTo("home");
+    }
+  };
 
   // Coupon States
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -245,7 +277,7 @@ function App() {
   // Product Details
   const handleViewDetails = (product) => {
     setSelectedProduct(product);
-    setActivePage("productDetails");
+    navigateTo("productDetails");
   };
 
   // Wishlist
@@ -282,7 +314,7 @@ function App() {
 
   const handleWishlistAddToCart = (product) => {
     handleAddToCart(product);
-    setActivePage("cart");
+    navigateTo("cart");
   };
 
   // Submit Review
@@ -353,8 +385,13 @@ function App() {
       alert(
         `Coupon requires a minimum order of ₹${appliedCoupon.minOrder}!`
       );
+
       setAppliedCoupon(null);
-      setCouponMessage("Coupon removed because cart total is below minimum.");
+
+      setCouponMessage(
+        "Coupon removed because cart total is below minimum."
+      );
+
       return;
     }
 
@@ -374,6 +411,7 @@ function App() {
       discount: discountAmount,
       couponCode: appliedCoupon?.code || null,
       total: finalTotal,
+      status: "Order Placed",
     };
 
     const updatedOrders = [...orders, newOrder];
@@ -399,20 +437,38 @@ function App() {
     setAppliedCoupon(null);
     setCouponMessage("");
 
-    setActivePage("success");
+    navigateTo("success");
+  };
+
+  // ADMIN: Update Order Status
+  const handleUpdateOrderStatus = (orderId, newStatus) => {
+    const updatedOrders = orders.map((order) =>
+      order.id === orderId
+        ? { ...order, status: newStatus }
+        : order
+    );
+
+    setOrders(updatedOrders);
+
+    localStorage.setItem(
+      "shopSphereOrders",
+      JSON.stringify(updatedOrders)
+    );
+
+    alert("Order status updated successfully! 🎉");
   };
 
   // Login
   const handleLogin = () => {
     alert("Login successful! 🎉");
-    setActivePage("home");
+    navigateTo("home");
   };
 
   // Signup
   const handleSignup = (formData) => {
     console.log("Signup Details:", formData);
     alert("Account created successfully! 🎉");
-    setActivePage("login");
+    navigateTo("login");
   };
 
   // Save Profile
@@ -435,50 +491,82 @@ function App() {
 
   return (
     <div className={`app ${theme}`}>
+
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
         onSearch={setSearchQuery}
         cartCount={cartCount}
-        onCartClick={() => setActivePage("cart")}
-        onOrdersClick={() => setActivePage("orders")}
-        onLoginClick={() => setActivePage("login")}
-        onProfileClick={() => setActivePage("profile")}
-        onWishlistClick={() => setActivePage("wishlist")}
+        onCartClick={() => navigateTo("cart")}
+        onOrdersClick={() => navigateTo("orders")}
+        onLoginClick={() => navigateTo("login")}
+        onProfileClick={() => navigateTo("profile")}
+        onWishlistClick={() => navigateTo("wishlist")}
         wishlistCount={wishlistCount}
+        onAdminClick={() => navigateTo("admin")}
       />
 
+      {activePage !== "home" && (
+        <div className="page-back-wrapper">
+          <button
+            type="button"
+            className="page-back-button"
+            onClick={handleGoBack}
+          >
+            <span aria-hidden="true">←</span> Back
+          </button>
+        </div>
+      )}
+
       {activePage === "wishlist" ? (
+
         <Wishlist
           wishlistItems={wishlistItems}
           onRemove={handleRemoveFromWishlist}
           onAddToCart={handleWishlistAddToCart}
         />
+
       ) : activePage === "profile" ? (
+
         <Profile
           profile={userProfile}
           onSave={handleSaveProfile}
         />
+
+      ) : activePage === "admin" ? (
+
+        <AdminDashboard
+          orders={orders}
+          onUpdateOrderStatus={handleUpdateOrderStatus}
+        />
+
       ) : activePage === "signup" ? (
+
         <Signup
           onSignup={handleSignup}
-          onLoginClick={() => setActivePage("login")}
+          onLoginClick={() => navigateTo("login")}
         />
+
       ) : activePage === "forgotPassword" ? (
+
         <ForgotPassword
-          onBackToLogin={() => setActivePage("login")}
+          onBackToLogin={() => navigateTo("login")}
         />
+
       ) : activePage === "login" ? (
+
         <Login
           onLogin={handleLogin}
-          onCreateAccount={() => setActivePage("signup")}
-          onForgotPassword={() => setActivePage("forgotPassword")}
+          onCreateAccount={() => navigateTo("signup")}
+          onForgotPassword={() => navigateTo("forgotPassword")}
         />
+
       ) : activePage === "productDetails" ? (
+
         <ProductDetails
           product={selectedProduct}
           onAddToCart={handleAddToCart}
-          onContinueShopping={() => setActivePage("home")}
+          onContinueShopping={() => navigateTo("home")}
           reviews={reviews[selectedProduct?.id] || []}
           onAddReview={handleAddReview}
           availableStock={
@@ -487,13 +575,19 @@ function App() {
               : 0
           }
         />
+
       ) : activePage === "orders" ? (
+
         <Orders orders={orders} />
+
       ) : activePage === "success" ? (
+
         <Success
-          onContinueShopping={() => setActivePage("home")}
+          onContinueShopping={() => navigateTo("home")}
         />
+
       ) : activePage === "checkout" ? (
+
         <Checkout
           cartItems={cartItems}
           onPlaceOrder={handlePlaceOrder}
@@ -504,15 +598,19 @@ function App() {
           discountAmount={discountAmount}
           finalTotal={finalTotal}
         />
+
       ) : activePage === "cart" ? (
+
         <Cart
           cartItems={cartItems}
           updateQuantity={updateQuantity}
           removeFromCart={removeFromCart}
-          onContinueShopping={() => setActivePage("home")}
-          onCheckout={() => setActivePage("checkout")}
+          onContinueShopping={() => navigateTo("home")}
+          onCheckout={() => navigateTo("checkout")}
         />
+
       ) : (
+
         <Home
           searchQuery={searchQuery}
           selectedCategory={selectedCategory}
@@ -527,7 +625,9 @@ function App() {
           getAvailableStock={getAvailableStock}
           cartItems={cartItems}
         />
+
       )}
+
     </div>
   );
 }

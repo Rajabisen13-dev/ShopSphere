@@ -11,6 +11,7 @@ function Navbar({
   onOrdersClick,
   onLoginClick,
   onProfileClick,
+  onAdminClick,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -80,6 +81,13 @@ function Navbar({
             📦 My Orders
           </button>
 
+          <button onClick={() => {
+            onAdminClick?.();
+            closeMenu();
+          }}>
+            ⚙️ Admin Dashboard
+          </button>
+
         </div>
       </div>
 
@@ -123,6 +131,13 @@ function Navbar({
 
         <button className="orders-btn" onClick={onOrdersClick}>
           📦 My Orders
+        </button>
+
+        <button
+          className="admin-nav-btn"
+          onClick={onAdminClick}
+        >
+          ⚙️ Admin
         </button>
 
       </div>
